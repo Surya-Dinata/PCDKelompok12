@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dokumentasi - Smart Pest Control</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,900&family=Nunito:wght@400;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main style="max-width:920px">
+<h1>Dokumentasi Kelompok</h1>
+<p class="sub">Perjalanan kami merancang Smart Pest Control</p>
+<a class="btn" href="index.html" style="margin-top:16px">← Kembali</a>
+<div class="grid" id="gal"></div>
+</main>
+<div id="modal"><div class="box" style="text-align:center"><button class="x">×</button><img id="big" style="max-width:100%;max-height:75vh;border-radius:10px"><p id="cap" class="note"></p></div></div>
+<script src="scene.js"></script>
+<script>
+
+const D = "img/dokumentasi/";
+const FOTO = [
+ {src:D+"foto1.jpg", cap:"Survei lokasi sawah"},
+ {src:D+"foto2.jpg", cap:"Brainstorming ide"},
+ {src:D+"foto3.jpg", cap:"Perancangan desain"},
+ {src:D+"foto4.jpg", cap:"Perakitan komponen"},
+ {src:D+"foto5.jpg", cap:"Pemrograman alat"},
+ {src:D+"foto6.jpg", cap:"Pengujian alat di Pesawahan Jeblog"},
+ {src:D+"foto7.jpg", cap:"Smart Pest Control"},
+ {src:D+"foto8.jpg", cap:"Wiring"},
+ {src:D+"foto9.jpg", cap:"Pak Narto (Petani)"},
+ {src:D+"foto10.jpg", cap:"Smart Pest Control"}
+];
+const g = document.getElementById("gal");
+FOTO.forEach(f => { const e = document.createElement("figure"); e.className = "ph";
+  e.innerHTML = `<img src="${f.src}" alt="${f.cap}"><figcaption>${f.cap}</figcaption>`;
+  e.querySelector("img").onerror = ev => { ev.target.remove(); e.classList.add("empty"); };
+  e.onclick = () => { if(e.classList.contains("empty")) return; big.src = f.src; cap.textContent = f.cap; modal.classList.add("on"); };
+  g.appendChild(e); });
+modal.onclick = e => { if(e.target === modal || e.target.className === "x") modal.classList.remove("on"); };
+</script>
+</body></html>
